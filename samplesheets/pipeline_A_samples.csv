@@ -1,0 +1,6 @@
+sample,fastq_1,fastq_2,assay,group,cancer_type,stage
+CRC_WGBS_01,data/CRC_01_R1.fastq.gz,data/CRC_01_R2.fastq.gz,wgbs_cfdna,Cancer,CRC,Stage_II
+CRC_WGBS_02,data/CRC_02_R1.fastq.gz,data/CRC_02_R2.fastq.gz,wgbs_cfdna,Cancer,CRC,Stage_III
+CRC_cfMeDIP_01,data/cfMeDIP_CRC_01_R1.fastq.gz,data/cfMeDIP_CRC_01_R2.fastq.gz,cfmedip,Cancer,CRC,Stage_II
+HD_WGBS_01,data/HD_01_R1.fastq.gz,data/HD_01_R2.fastq.gz,wgbs_cfdna,Healthy,NA,NA
+HD_cfMeDIP_01,data/cfMeDIP_HD_01_R1.fastq.gz,data/cfMeDIP_HD_01_R2.fastq.gz,cfmedip,Healthy,NA,NA

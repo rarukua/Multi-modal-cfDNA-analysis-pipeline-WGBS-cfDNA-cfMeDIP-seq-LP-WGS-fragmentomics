@@ -1,0 +1,113 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "cfDNA Unified Sample Manifest",
+  "description": "Shared output contract between Pipeline A (methylation) and Pipeline B (fragmentomics). One row per sample. Fields not produced by a given assay are set to NA.",
+  "type": "object",
+  "required": ["sample_id", "assay_type", "pipeline"],
+
+  "properties": {
+
+    "sample_id":     { "type": "string", "description": "Unique sample identifier" },
+    "assay_type":    { "type": "string", "enum": ["wgbs_cfdna", "cfmedip", "lpwgs"], "description": "Assay type — determines which fields are populated" },
+    "pipeline":      { "type": "string", "enum": ["A", "B"], "description": "Which pipeline generated this row" },
+    "group":         { "type": "string", "enum": ["Cancer", "Healthy", "unknown"] },
+    "cancer_type":   { "type": ["string", "null"] },
+    "stage":         { "type": ["string", "null"] },
+
+    "qc": {
+      "type": "object",
+      "description": "QC metrics from FastQC + Trim Galore + alignment",
+      "properties": {
+        "total_reads":          { "type": ["integer", "null"] },
+        "pct_aligned":          { "type": ["number",  "null"], "description": "% reads aligned to reference" },
+        "pct_duplicate":        { "type": ["number",  "null"] },
+        "median_coverage":      { "type": ["number",  "null"], "description": "Genome-wide median depth (x)" },
+        "bisulfite_conversion": { "type": ["number",  "null"], "description": "Pipeline A only: % non-CpG conversion (proxy for BS efficiency)" }
+      }
+    },
+
+    "methylation": {
+      "type": "object",
+      "description": "Pipeline A only. NA for Pipeline B (LP-WGS).",
+      "properties": {
+        "global_methylation_pct":   { "type": ["number", "null"], "description": "Mean % methylation genome-wide" },
+        "cpgi_methylation_pct":     { "type": ["number", "null"], "description": "Mean % methylation at CpG islands" },
+        "promoter_methylation_pct": { "type": ["number", "null"] },
+        "n_hypermethylated_dmrs":   { "type": ["integer","null"], "description": "DMRs hypermethylated vs healthy" },
+        "n_hypomethylated_dmrs":    { "type": ["integer","null"] },
+        "mlh1_promoter_beta":       { "type": ["number", "null"], "description": "Mean beta at MLH1 TSS200 CpGs" },
+        "cdkn2a_promoter_beta":     { "type": ["number", "null"] },
+        "cimp_class":               { "type": ["string", "null"], "enum": ["CIMP-H","CIMP-L","Non-CIMP", null] },
+        "tissue_of_origin_top1":    { "type": ["string", "null"], "description": "Predicted tissue of origin (methylation deconvolution)" },
+        "tissue_of_origin_pct":     { "type": ["number", "null"] }
+      }
+    },
+
+    "fragmentomics": {
+      "type": "object",
+      "description": "Fragment size and position features. Pipeline B primary; also available from Pipeline A WGBS-cfDNA BAM.",
+      "properties": {
+        "median_fragment_size":    { "type": ["number",  "null"], "description": "Median insert size (bp)" },
+        "pct_short_frags":         { "type": ["number",  "null"], "description": "% fragments 100-150bp" },
+        "pct_long_frags":          { "type": ["number",  "null"], "description": "% fragments 151-220bp" },
+        "sl_ratio_global":         { "type": ["number",  "null"], "description": "Global short/long ratio" },
+        "sl_ratio_variance":       { "type": ["number",  "null"], "description": "Variance of S/L ratio across 5Mb windows — key DELFI signal" },
+        "n_aberrant_windows":      { "type": ["integer", "null"], "description": "5Mb windows with S/L ratio > 2 SD from healthy mean" },
+        "dominant_end_motif":      { "type": ["string",  "null"], "description": "Most frequent 4-mer end motif" },
+        "end_motif_diversity_mds": { "type": ["number",  "null"], "description": "Motif Diversity Score (Shannon entropy)" }
+      }
+    },
+
+    "cnv_and_tumor_fraction": {
+      "type": "object",
+      "description": "ichorCNA outputs. Pipeline B primary; can also be run on Pipeline A WGBS-cfDNA BAM (skip bisulfite-specific positions).",
+      "properties": {
+        "tumor_fraction":          { "type": ["number",  "null"], "description": "Estimated ctDNA fraction (0-1)" },
+        "ploidy":                  { "type": ["number",  "null"] },
+        "n_cnv_segments":          { "type": ["integer", "null"] },
+        "n_gain_segments":         { "type": ["integer", "null"] },
+        "n_loss_segments":         { "type": ["integer", "null"] },
+        "largest_gain_mb":         { "type": ["number",  "null"] },
+        "largest_loss_mb":         { "type": ["number",  "null"] }
+      }
+    },
+
+    "chromatin_state": {
+      "type": "object",
+      "description": "Nucleosome positioning and chromatin accessibility inference from cfDNA.",
+      "properties": {
+        "wps_mlh1_tss":           { "type": ["number", "null"], "description": "Mean WPS score at MLH1 TSS ± 500bp" },
+        "wps_cdkn2a_tss":         { "type": ["number", "null"] },
+        "wps_apc_tss":            { "type": ["number", "null"] },
+        "griffin_score_tumor_tfs": { "type": ["number", "null"], "description": "Griffin composite accessibility score at tumor-specific TFBSs" },
+        "griffin_score_blood_tfs": { "type": ["number", "null"], "description": "Griffin score at blood-cell TFBSs (internal reference)" },
+        "nucleosome_periodicity":  { "type": ["number", "null"], "description": "Strength of 10bp nucleosome positioning periodicity" }
+      }
+    },
+
+    "somatic_mutations": {
+      "type": "object",
+      "description": "ctDNA somatic variant calls. Available from both pipelines with different calling strategies.",
+      "properties": {
+        "n_snvs_pass":             { "type": ["integer", "null"], "description": "PASS-filter SNVs" },
+        "n_indels_pass":           { "type": ["integer", "null"] },
+        "mean_vaf":                { "type": ["number",  "null"], "description": "Mean variant allele frequency of PASS variants" },
+        "kras_g12_detected":       { "type": ["boolean", "null"], "description": "KRAS G12 hotspot detected (CRC-specific)" },
+        "tp53_mutation_detected":  { "type": ["boolean", "null"] },
+        "mutation_burden_per_mb":  { "type": ["number",  "null"] },
+        "dominant_sbs_signature":  { "type": ["string",  "null"], "description": "Dominant COSMIC SBS signature" }
+      }
+    },
+
+    "transcriptome_inference": {
+      "type": "object",
+      "description": "Gene expression inferred from cfDNA promoter coverage (EPIC-seq approach). Pipeline B primary.",
+      "properties": {
+        "n_expressed_genes_inferred": { "type": ["integer", "null"], "description": "Genes inferred as expressed from promoter fragmentation entropy" },
+        "pfe_mlh1":                   { "type": ["number",  "null"], "description": "Promoter Fragmentation Entropy at MLH1 — low = silenced" },
+        "pfe_cdkn2a":                 { "type": ["number",  "null"] },
+        "pfe_correlation_rna":        { "type": ["number",  "null"], "description": "Pearson r between inferred and measured RNA (if matched RNA-seq available)" }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+# Data — never commit raw sequencing data
+data/
+*.fastq.gz
+*.fastq
+*.bam
+*.bai
+*.cram
+*.vcf.gz
+*.vcf
+*.idat
+
+# Large reference files
+*.fa
+*.fasta
+*.fai
+*.dict
+*.wig
+
+# Nextflow runtime
+work/
+.nextflow/
+.nextflow.log*
+.nextflow.log
+
+# Results (keep structure placeholder only)
+results/*
+!results/.gitkeep
+
+# R artifacts
+*.Rhistory
+*.RData
+*.rds
+.Rproj.user/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.env
+
+# OS
+.DS_Store
+Thumbs.db

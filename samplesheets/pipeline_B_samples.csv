@@ -1,0 +1,6 @@
+sample,fastq_1,fastq_2,group,cancer_type,stage
+CRC_LPWGS_01,data/LPWGS_CRC_01_R1.fastq.gz,data/LPWGS_CRC_01_R2.fastq.gz,Cancer,CRC,Stage_II
+CRC_LPWGS_02,data/LPWGS_CRC_02_R1.fastq.gz,data/LPWGS_CRC_02_R2.fastq.gz,Cancer,CRC,Stage_III
+CRC_LPWGS_03,data/LPWGS_CRC_03_R1.fastq.gz,data/LPWGS_CRC_03_R2.fastq.gz,Cancer,CRC,Stage_IV
+HD_LPWGS_01,data/LPWGS_HD_01_R1.fastq.gz,data/LPWGS_HD_01_R2.fastq.gz,Healthy,NA,NA
+HD_LPWGS_02,data/LPWGS_HD_02_R1.fastq.gz,data/LPWGS_HD_02_R2.fastq.gz,Healthy,NA,NA
