@@ -137,16 +137,6 @@ See `shared/schema/unified_manifest.schema.json` for full spec.
 
 ---
 
-## Datasets Used
-
-| Pipeline | Dataset | Accession | Description |
-|----------|---------|-----------|-------------|
-| A (WGBS-cfDNA) | Kang et al. 2022 | GEO GSE184643 | WGBS of plasma cfDNA, CRC vs healthy |
-| A (cfMeDIP) | Shen et al. 2018 | GEO GSE113740 | cfMeDIP-seq, multiple cancer types |
-| B (LP-WGS) | Cristiano et al. 2019 | EGA EGAD00001005339 | DELFI — 208 cancer, 215 healthy |
-| B (LP-WGS) | Snyder et al. 2016 | GEO GSE71378 | WPS nucleosome reference dataset |
-
----
 
 ## Quickstart
 
@@ -174,11 +164,10 @@ Rscript -e "rmarkdown::render('downstream/notebooks/Multimodal_Integration_Repor
 
 ## References
 
-1. Cristiano S et al. (2019) DELFI. *Nature* 570:385 — Fragment size ratios for cancer detection
-2. Snyder MW et al. (2016) WPS. *Cell* 164:57 — Nucleosome footprinting from cfDNA
-3. Doebley AL et al. (2022) Griffin. *Nat Commun* 13:7475 — Nucleosome profiling
-4. Adalsteinsson VA et al. (2017) ichorCNA. *Nat Commun* 8:1324 — Tumor fraction
-5. Shen SY et al. (2018) cfMeDIP-seq. *Nature* 563:579 — Methylation enrichment
-6. Jiang P et al. (2020) EPIC-seq. *Nat Biotechnol* — Transcriptome from cfDNA
-7. Kang S et al. (2022) WGBS-cfDNA CRC. *Nat Commun* — CRC methylation liquid biopsy
-8. NIH/NIGMS WGBS Module (P20GM103466) — https://github.com/NIGMS/DNA-Methylation-Sequencing-Analysis-with-WGBS
+1. Cristiano S et al. (2019) DELFI. *Nature*  — Fragment size ratios for cancer detection
+2. Snyder MW et al. (2016) WPS. *Cell*  — Nucleosome footprinting from cfDNA
+3. Doebley AL et al. (2022) Griffin. *Nat Commun* — Nucleosome profiling
+4. Adalsteinsson VA et al. (2017) ichorCNA. *Nat Commun* — Tumor fraction
+5. Shen SY et al. (2019) cfMeDIP-seq. *Nat Protoc*  — Methylation enrichment
+6. Esfahani et al. (2022) EPIC-seq. *Nat Biotechnol* — Transcriptome from cfDNA
+7. NIH/NIGMS WGBS Module (P20GM103466) — https://github.com/NIGMS/DNA-Methylation-Sequencing-Analysis-with-WGBS
